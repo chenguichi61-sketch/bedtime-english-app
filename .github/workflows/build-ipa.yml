@@ -1,0 +1,66 @@
+name: Build unsigned IPA
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: macos-15
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Install XcodeGen
+        run: brew install xcodegen
+
+      - name: Generate app icon
+        run: swift scripts/make_icon.swift BedtimeEnglish/Assets.xcassets/AppIcon.appiconset/icon-1024.png
+
+      - name: Generate Xcode project
+        run: xcodegen generate
+
+      - name: Build app for iPhone (unsigned)
+        run: |
+          xcodebuild \
+            -project BedtimeEnglish.xcodeproj \
+            -scheme BedtimeEnglish \
+            -configuration Release \
+            -sdk iphoneos \
+            -destination 'generic/platform=iOS' \
+            -derivedDataPath build \
+            CODE_SIGNING_ALLOWED=NO \
+            CODE_SIGNING_REQUIRED=NO \
+            CODE_SIGN_IDENTITY="" \
+            DEVELOPMENT_TEAM="" \
+            build
+
+      - name: Package IPA
+        run: |
+          APP_PATH=$(find build/Build/Products/Release-iphoneos -maxdepth 1 -name '*.app' -type d | head -n 1)
+          test -n "$APP_PATH"
+          rm -rf Payload BedtimeEnglish-unsigned.ipa
+          mkdir Payload
+          cp -R "$APP_PATH" Payload/
+          zip -r BedtimeEnglish-unsigned.ipa Payload
+          ls -lh BedtimeEnglish-unsigned.ipa
+
+      - name: Upload IPA artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: BedtimeEnglish-unsigned-ipa
+          path: BedtimeEnglish-unsigned.ipa
+
+      - name: Publish IPA to release
+        if: github.ref == 'refs/heads/main'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release delete latest --yes --cleanup-tag || true
+          gh release create latest BedtimeEnglish-unsigned.ipa \
+            --title "睡前英语 IPA" \
+            --notes "Unsigned IPA. Sign and install with Sideloadly using your own free Apple ID. Free signatures expire after 7 days."
