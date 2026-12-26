@@ -85,6 +85,72 @@ let stories: [Story] = [
             SpellingWord(word: "again", zh: "再一次"),
             SpellingWord(word: "understand", zh: "懂")
         ]
+    ),
+    Story(
+        title: "雨天的晚上",
+        sentences: [
+            Sentence(en: "Last night, rain fell on my window.", zh: "昨晚，雨打在我的窗户上。"),
+            Sentence(en: "I listened to the rain in bed.", zh: "我躺在床上听雨。"),
+            Sentence(en: "The sound was soft and slow.", zh: "声音轻柔又缓慢。"),
+            Sentence(en: "I thought about my day.", zh: "我想着我的一天。"),
+            Sentence(en: "Some things went well today.", zh: "今天有些事很顺利。"),
+            Sentence(en: "Some things were hard for me.", zh: "有些事对我很难。"),
+            Sentence(en: "But I learned something new.", zh: "但我学到了新东西。"),
+            Sentence(en: "Tomorrow, I will try again.", zh: "明天我会再试一次。"),
+            Sentence(en: "I closed my eyes and smiled.", zh: "我闭上眼睛，笑了。"),
+            Sentence(en: "Then I fell asleep quietly.", zh: "然后我安静地睡着了。")
+        ],
+        spelling: [
+            SpellingWord(word: "rain", zh: "雨"),
+            SpellingWord(word: "window", zh: "窗户"),
+            SpellingWord(word: "listened", zh: "听了"),
+            SpellingWord(word: "thought", zh: "想"),
+            SpellingWord(word: "tomorrow", zh: "明天")
+        ]
+    ),
+    Story(
+        title: "去市场",
+        sentences: [
+            Sentence(en: "This morning, I went to the market.", zh: "今天早上我去了市场。"),
+            Sentence(en: "I wanted to buy fresh vegetables.", zh: "我想买新鲜蔬菜。"),
+            Sentence(en: "The market was busy and noisy.", zh: "市场很忙、很吵。"),
+            Sentence(en: "I asked about the price.", zh: "我问了价格。"),
+            Sentence(en: "The woman smiled and told me the price.", zh: "那个女人笑着告诉我价格。"),
+            Sentence(en: "It was a little expensive, so I bought less.", zh: "有点贵，所以我少买了一点。"),
+            Sentence(en: "Then I bought eggs, rice, and fruit.", zh: "然后我买了鸡蛋、米和水果。"),
+            Sentence(en: "I carried everything home by myself.", zh: "我自己把所有东西拿回家。"),
+            Sentence(en: "Cooking at home saves money.", zh: "在家做饭省钱。"),
+            Sentence(en: "Dinner tasted better because I made it.", zh: "晚餐更好吃，因为是我自己做的。")
+        ],
+        spelling: [
+            SpellingWord(word: "market", zh: "市场"),
+            SpellingWord(word: "fresh", zh: "新鲜的"),
+            SpellingWord(word: "vegetables", zh: "蔬菜"),
+            SpellingWord(word: "expensive", zh: "贵的"),
+            SpellingWord(word: "dinner", zh: "晚餐")
+        ]
+    ),
+    Story(
+        title: "我的梦想",
+        sentences: [
+            Sentence(en: "I have a dream for my future.", zh: "我对未来有一个梦想。"),
+            Sentence(en: "I want a quiet and healthy life.", zh: "我想要安静健康的生活。"),
+            Sentence(en: "I am learning a new skill every day.", zh: "我每天都在学一项新技能。"),
+            Sentence(en: "Learning is slow, but it is real.", zh: "学习很慢，但它是真实的。"),
+            Sentence(en: "Sometimes I feel tired and want to stop.", zh: "有时我觉得累，想停下。"),
+            Sentence(en: "When that happens, I rest for a while.", zh: "那样的时候，我休息一会儿。"),
+            Sentence(en: "Then I stand up and continue.", zh: "然后我站起来继续。"),
+            Sentence(en: "Small progress is still progress.", zh: "小进步也是进步。"),
+            Sentence(en: "One day, I will look back and smile.", zh: "有一天，我会回头看，然后微笑。"),
+            Sentence(en: "I believe my hard work will pay off.", zh: "我相信我的努力会有回报。")
+        ],
+        spelling: [
+            SpellingWord(word: "dream", zh: "梦想"),
+            SpellingWord(word: "future", zh: "未来"),
+            SpellingWord(word: "healthy", zh: "健康的"),
+            SpellingWord(word: "progress", zh: "进步"),
+            SpellingWord(word: "believe", zh: "相信")
+        ]
     )
 ]
 
@@ -105,7 +171,30 @@ let glossary: [String: String] = [
     "not": "不", "but": "但是", "can": "能", "sentence": "句子",
     "say": "说", "it": "它", "slowly": "慢慢地", "again": "再一次",
     "understand": "懂", "small": "小的", "steps": "步子", "every": "每",
-    "do": "做", "give": "给/放弃（give up）"
+    "do": "做", "give": "给/放弃（give up）",
+    "last": "昨/上一个", "rain": "雨", "fell": "落下", "on": "在…上",
+    "window": "窗户", "listened": "听了", "sound": "声音", "was": "是（过去）",
+    "soft": "轻柔的", "and": "和", "thought": "想", "about": "关于",
+    "things": "事情", "went": "去了/进行", "well": "顺利地", "were": "是（过去）",
+    "hard": "难的/努力的", "me": "我", "learned": "学到了", "something": "某样东西",
+    "will": "将会", "try": "试", "closed": "闭上", "eyes": "眼睛",
+    "smiled": "笑了", "then": "然后", "asleep": "睡着的", "quietly": "安静地",
+    "this": "这个", "morning": "早上", "market": "市场", "wanted": "想要",
+    "buy": "买", "fresh": "新鲜的", "vegetables": "蔬菜", "busy": "忙的",
+    "noisy": "吵的", "asked": "问了", "price": "价格", "woman": "女人",
+    "told": "告诉了", "little": "一点/小的", "expensive": "贵的", "so": "所以",
+    "bought": "买了", "less": "更少", "eggs": "鸡蛋", "rice": "米",
+    "fruit": "水果", "carried": "拿/搬", "everything": "所有东西", "home": "家",
+    "by": "靠/由", "myself": "我自己", "cooking": "做饭", "saves": "省",
+    "money": "钱", "dinner": "晚餐", "tasted": "尝起来", "better": "更好",
+    "because": "因为", "made": "做了", "have": "有", "dream": "梦想",
+    "future": "未来", "want": "想要", "healthy": "健康的", "life": "生活",
+    "learning": "学习", "skill": "技能", "slow": "慢的", "real": "真实的",
+    "sometimes": "有时", "stop": "停下", "when": "当…时", "that": "那个",
+    "happens": "发生", "rest": "休息", "while": "一会儿", "stand": "站",
+    "continue": "继续", "progress": "进步", "still": "仍然", "back": "回头",
+    "smile": "微笑", "believe": "相信", "work": "工作/努力", "pay": "付/回报",
+    "off": "（pay off）有回报", "in": "在…里"
 ]
 
 struct WordInfo: Identifiable {
@@ -327,6 +416,7 @@ struct ContentView: View {
     }
 
     private var storyPicker: some View {
+        ScrollView(.horizontal, showsIndicators: false) {
         HStack(spacing: 10) {
             ForEach(Array(stories.enumerated()), id: \.offset) { index, item in
                 Button(item.title) {
@@ -342,6 +432,7 @@ struct ContentView: View {
                 .foregroundColor(index == storyIndex ? .black : .primary)
                 .cornerRadius(999)
             }
+        }
         }
     }
 
